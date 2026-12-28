@@ -1,0 +1,30 @@
+=== Task 3: 1000 calls, failRate=0.3, slowRate=0.1 ===
+served by real service : 97,3%
+served by fallback     : 2,7%
+mean latency           : 306 ms
+p99 latency            : 1831 ms
+downstream attempts    : 1597 (amplification x1,60)
+=== Task 4: jitter=0.0 (window_100ms,attempts) ===
+0,262
+1,917
+2,821
+3,179
+4,821
+7,176
+8,824
+=== Task 4: jitter=1.0 (window_100ms,attempts) ===
+0,1000
+1,623
+2,426
+3,314
+4,375
+5,321
+6,167
+7,138
+8,165
+9,151
+10,122
+11,102
+12,71
+13,22
+14,3

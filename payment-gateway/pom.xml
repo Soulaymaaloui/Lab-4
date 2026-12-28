@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Module descriptor for "payment-gateway": Exercise C, resilient payment gateway -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM model version -->
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Inherit versions, dependencies and plugins from the root pom -->
+    <parent>
+        <!-- Group id of the parent -->
+        <groupId>lab4</groupId>
+        <!-- Artifact id of the parent -->
+        <artifactId>lab4-parent</artifactId>
+        <!-- Version of the parent -->
+        <version>1.0.0</version>
+    </parent>
+    <!-- Artifact id of this module (same as its folder name) -->
+    <artifactId>payment-gateway</artifactId>
+    <!-- Extra libraries needed only by the gateway -->
+    <dependencies>
+        <!-- Resilience4j circuit breaker core -->
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-circuitbreaker</artifactId>
+            <version>${resilience4j.version}</version>
+        </dependency>
+        <!-- Resilience4j bulkhead core -->
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-bulkhead</artifactId>
+            <version>${resilience4j.version}</version>
+        </dependency>
+        <!-- Resilience4j operators for Mono/Flux (CircuitBreakerOperator, BulkheadOperator) -->
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-reactor</artifactId>
+            <version>${resilience4j.version}</version>
+        </dependency>
+        <!-- Micrometer core: counters, timers, gauges -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <version>${micrometer.version}</version>
+        </dependency>
+    </dependencies>
+</project>

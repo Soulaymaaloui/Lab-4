@@ -1,0 +1,3 @@
+custom BatchSubscriber : requests=101 time=14673 ms
+limitRate(10)          : requests=126 time=13875 ms
+custom processed=1000 requests=101

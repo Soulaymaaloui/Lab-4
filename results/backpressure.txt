@@ -1,0 +1,17 @@
+| Strategy | Produced | Consumed | Dropped | Max heap (MB) | Max latency (ms) | Notes |
+|---|---|---|---|---|---|---|
+| baseline (no strategy) | 256 | 256 | 0 | 26 | 3996 | OverflowException: Could not emit tick 256 due to lack of requests (interval doesn't support small downstream requests that replenish slower than the ticks) |
+| onBackpressureBuffer() unbounded | 5011 | 270 | 0 | 27 | 4728 | completed normally |
+| onBackpressureBuffer(100) + error | 106 | 105 | 0 | 27 | 1678 | OverflowException: The receiver is overrun by more signals than expected (bounded queue...) |
+| onBackpressureBuffer(100, DROP_OLDEST) | 4998 | 291 | 4450 | 28 | 4114 | completed normally |
+| onBackpressureDrop() | 4987 | 273 | 4539 | 28 | 4431 | completed normally |
+| onBackpressureLatest() | 5000 | 271 | 4729 | 29 | 4369 | completed normally |
+| limitRate(10) on Flux.range | 274 | 270 | 0 | 29 | 219 | completed normally |
+
+elapsed_ms,latency_ms
+915,850
+1811,1697
+2773,2617
+3630,3408
+4512,4242
+# Little's Law: item consumed at time t was produced at t/10, so latency(t) = 0.9 * t (about 4.5 s at t = 5 s)

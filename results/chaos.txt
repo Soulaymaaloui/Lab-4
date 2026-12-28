@@ -1,0 +1,6 @@
+| Toxic | Within 3 s (+250 ms tolerance) | Served (not 429) | Lost | APPROVED | PENDING | DECLINED | 429 | p99 (ms) | Hypothesis |
+|---|---|---|---|---|---|---|---|---|---|
+| latency +2 s | 100,0% | 100,0% | 0 | 0 | 300 | 0 | 0 | 3017 | HELD |
+| reset_peer | 100,0% | 100,0% | 0 | 0 | 300 | 0 | 0 | 761 | HELD |
+| bandwidth limit (slow, 800 ms) | 100,0% | 100,0% | 0 | 100 | 200 | 0 | 0 | 857 | HELD |
+| timeout (black hole) | 100,0% | 100,0% | 0 | 0 | 300 | 0 | 0 | 3014 | HELD |

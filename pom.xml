@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maven project descriptor, root element with the standard namespaces -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM model version, always 4.0.0 for Maven 3+ -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Group id shared by every module of the lab -->
+    <groupId>lab4</groupId>
+    <!-- Artifact id of the aggregator (parent) project -->
+    <artifactId>lab4-parent</artifactId>
+    <!-- Version shared by every module -->
+    <version>1.0.0</version>
+    <!-- "pom" packaging means: this project only aggregates modules and shares configuration -->
+    <packaging>pom</packaging>
+
+    <!-- The five deliverable folders requested by the submission section of the lab -->
+    <modules>
+        <!-- Exercise A: backpressure experiments -->
+        <module>backpressure</module>
+        <!-- Exercise B: retry + timeout + fallback -->
+        <module>retry-lab</module>
+        <!-- Exercise C: resilient payment gateway -->
+        <module>payment-gateway</module>
+        <!-- Exercise D, part A: chaos experiment (depends on payment-gateway) -->
+        <module>chaos</module>
+        <!-- Exercise D, part B: leak hunt -->
+        <module>leaks</module>
+    </modules>
+
+    <!-- Global build properties -->
+    <properties>
+        <!-- Compile with Java 17 (the lab requires JDK 17+) -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- Read source files as UTF-8 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Version of the Reactor BOM (brings reactor-core and reactor-test in matching versions) -->
+        <reactor.bom.version>2023.0.5</reactor.bom.version>
+        <!-- Version of Resilience4j (circuit breaker, bulkhead, reactor adapter) -->
+        <resilience4j.version>2.2.0</resilience4j.version>
+        <!-- Version of Micrometer (metrics facade) -->
+        <micrometer.version>1.12.5</micrometer.version>
+        <!-- Version of SLF4J (logging facade and simple backend) -->
+        <slf4j.version>2.0.13</slf4j.version>
+        <!-- Version of JUnit 5 -->
+        <junit.version>5.10.2</junit.version>
+    </properties>
+
+    <!-- Central place that pins dependency versions without adding the dependencies themselves -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Import the Reactor BOM so reactor-core / reactor-test versions stay aligned -->
+            <dependency>
+                <groupId>io.projectreactor</groupId>
+                <artifactId>reactor-bom</artifactId>
+                <version>${reactor.bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Dependencies inherited by every module -->
+    <dependencies>
+        <!-- Project Reactor core: Mono, Flux, Schedulers, Retry, Sinks -->
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-core</artifactId>
+        </dependency>
+        <!-- SLF4J API used by the structured logging of the gateway -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+        <!-- Simple console backend for SLF4J (runtime only) -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- reactor-test: StepVerifier and virtual time (tests only) -->
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- JUnit 5 engine and API (tests only) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Plugin configuration shared by every module -->
+    <build>
+        <plugins>
+            <!-- Surefire runs the unit tests during "mvn test" -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <!-- Version recent enough to run JUnit 5 natively -->
+                <version>3.2.5</version>
+            </plugin>
+            <!-- Exec plugin lets us run the "main" classes with "mvn exec:java" -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.2.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

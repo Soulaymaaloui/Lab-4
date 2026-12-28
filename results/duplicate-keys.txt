@@ -1,0 +1,1 @@
+Duplicate-key phase: 2000 keys x 3 copies = 6000 requests -> 2000 card calls, 2000 authorizations, 0 keys with divergent answers

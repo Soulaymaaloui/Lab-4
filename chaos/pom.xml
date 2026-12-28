@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Module descriptor for "chaos": Exercise D part A, chaos experiment -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM model version -->
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Inherit versions, dependencies and plugins from the root pom -->
+    <parent>
+        <!-- Group id of the parent -->
+        <groupId>lab4</groupId>
+        <!-- Artifact id of the parent -->
+        <artifactId>lab4-parent</artifactId>
+        <!-- Version of the parent -->
+        <version>1.0.0</version>
+    </parent>
+    <!-- Artifact id of this module (same as its folder name) -->
+    <artifactId>chaos</artifactId>
+    <!-- The chaos experiment reuses the gateway and its simulated downstream services -->
+    <dependencies>
+        <!-- Dependency on the sibling module payment-gateway -->
+        <dependency>
+            <groupId>lab4</groupId>
+            <artifactId>payment-gateway</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+</project>

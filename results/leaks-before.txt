@@ -1,0 +1,6 @@
+# BEFORE (leaky)
+second,usedHeapMB
+1,63
+2,219
+3,415
+OutOfMemoryError: Java heap space
